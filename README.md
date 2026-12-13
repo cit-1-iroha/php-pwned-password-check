@@ -11,8 +11,6 @@
 | `cakephp/` | CakePHP 5（cakephp/authentication を使っているアプリ） |
 | `wordpress/` | WordPress 7 |
 
-Laravel は、同じ確認が標準で入っているため、プラグインはありません（下の「Laravel で使う」を見てください）。
-
 6桁の番号でログインする2要素認証のプラグイン [php-totp-login](https://github.com/cit-1-iroha/php-totp-login) と一緒に使えます。一緒に使わなくても動きます。
 
 ### 仕組み
@@ -104,20 +102,6 @@ if ($result && $result->isValid()) {
 - アプリケーションパスワードと XML-RPC でのログインは、調べません。
 - プラグインを削除すると、お知らせのために付けた印（ユーザーのメタ情報）も消えます。
 
-### Laravel で使う
-
-Laravel には、同じ Pwned Passwords に問い合わせる入力チェックの規則（`Password::uncompromised()`）が、標準で入っています。パスワードを決めるときは、これを使ってください。
-
-```php
-use Illuminate\Validation\Rules\Password;
-
-$request->validate([
-    'password' => ['required', Password::min(8)->uncompromised()],
-]);
-```
-
-ログインのときに調べて知らせる機能は、Laravel にはありません。
-
 ### テスト
 
 2つのフォルダの流出を調べるファイル（`cakephp/src/PwnedPassword.php`・`wordpress/includes/class-pwned-password.php`）が、同じように動くかを確かめます。後半では、実際に Pwned Passwords に問い合わせます。
@@ -138,8 +122,6 @@ Plugins for CakePHP and WordPress that stop people from using passwords that hav
 | --- | --- |
 | `cakephp/` | CakePHP 5 (apps that use cakephp/authentication) |
 | `wordpress/` | WordPress 7 |
-
-There is no Laravel plugin, because Laravel already includes the same check (see "Using with Laravel" below).
 
 It works together with [php-totp-login](https://github.com/cit-1-iroha/php-totp-login), a two-factor login plugin that uses 6-digit codes. It also works on its own.
 
@@ -231,20 +213,6 @@ No changes to the login code are needed.
 - Users who logged in with a breached password see a notice at the top of the admin screens until they change their password.
 - Logins with application passwords and over XML-RPC are not checked.
 - When the plugin is deleted, the marks it stored for the notice (user meta) are also removed.
-
-### Using with Laravel
-
-Laravel includes a validation rule that checks the same Pwned Passwords (`Password::uncompromised()`). Use it when passwords are set.
-
-```php
-use Illuminate\Validation\Rules\Password;
-
-$request->validate([
-    'password' => ['required', Password::min(8)->uncompromised()],
-]);
-```
-
-Laravel has no feature that checks passwords at login and warns the user.
 
 ### Test
 
