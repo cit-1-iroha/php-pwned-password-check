@@ -1,0 +1,16 @@
+{
+    "name": "cit/cakephp-pwned-password-check",
+    "description": "Rejects passwords found in Have I Been Pwned's Pwned Passwords, and warns users who log in with one. Plugin for CakePHP 5. For experiments and testing only.",
+    "type": "cakephp-plugin",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "cakephp/cakephp": "^5.0",
+        "cakephp/authentication": "^3.0 || ^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "PwnedPasswordCheck\\": "src/"
+        }
+    }
+}
